@@ -1,0 +1,8 @@
+service_account.json
+debug/
+log.txt
+prices_*.csv
+__pycache__/
+nedel_Ipc*.xlsx
+download_check.xlsx
+rosstat_state.json
