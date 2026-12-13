@@ -6,6 +6,13 @@ Once a day the scraper collects prices for a fixed basket of 27 products from vk
 to the "Daily Prices" sheet of our Google Sheet. We use these prices to build a Jevons index and compare it
 with Rosstat's weekly price data.
 
+## Status
+
+The scraper ran every day from 16 October to 10 December 2026: 56 days, 1,512 rows, with one missed day
+(18 November, filled with the prices of the day before). On 11 December vkusvill.ru added bot protection
+(Qrator): the site now answers HTTP 401 to any script, so daily collection stopped. The data for the
+project period is complete.
+
 ## Where it runs
 
 VkusVill does not open for visitors from outside Russia, so the scraper cannot run on GitHub's servers.
@@ -40,6 +47,8 @@ It runs on our computer in St. Petersburg. Windows Task Scheduler starts `run_da
 | `run_rosstat.bat` | loads Rosstat data by hand; you can drag a downloaded Rosstat file (.xlsx table or .pdf release) onto it |
 | `basket.csv` | copy of the basket, used for test runs |
 | `requirements.txt` | Python packages |
+| `analysis.ipynb` | final analysis: Jevons index, comparison with Rosstat, bootstrap, price changes, city snapshot |
+| `city_snapshot/` | prices of the same 27 products in 6 St. Petersburg stores on 13 December |
 
 The script also needs `service_account.json`, the key that lets it write to the Google Sheet.
 It stays on our computer and is not in this repository.
@@ -52,3 +61,22 @@ python scraper.py --dry-run
 ```
 
 This reads `basket.csv` and saves the results to `prices_YYYY-MM-DD.csv`.
+
+## Analysis
+
+`analysis.ipynb` runs in Google Colab. It reads the Google Sheet by its link (the sheet has to be open
+to anyone with the link) and the city snapshot from this repository, and prints every number used in
+the final presentation.
+
+## City snapshot
+
+After the site blocked the scraper, we collected one day of prices by hand in 6 stores across
+St. Petersburg, including our store on pr-t Medikov. `city_snapshot/collect_prices.html` has two
+browser bookmarks that read the price, promo price and stock from an open product page and save them
+as a CSV, and step-by-step instructions in Russian. Every store was checked with the same pickup slot
+(tomorrow, 11:00 to 13:00). The result is `city_snapshot/snapshot_2026-12-13.csv`.
+
+## Known issue
+
+`rosstat.py` writes the overall weekly CPI (column B of "Rosstat Comparison") only when it reads a PDF
+release. When the week is found in the .xlsx table, column B stays empty and has to be filled by hand.
