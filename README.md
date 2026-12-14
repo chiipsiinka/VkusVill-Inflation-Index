@@ -48,7 +48,7 @@ It runs on our computer in St. Petersburg. Windows Task Scheduler starts `run_da
 | `basket.csv` | copy of the basket, used for test runs |
 | `requirements.txt` | Python packages |
 | `analysis.ipynb` | final analysis: Jevons index, comparison with Rosstat, bootstrap, price changes, city snapshot |
-| `city_snapshot/` | prices of the same 27 products in 6 St. Petersburg stores on 13 December |
+| `city_snapshot/` | prices of the same 27 products in 6 St. Petersburg stores on 13 and 14 December |
 
 The script also needs `service_account.json`, the key that lets it write to the Google Sheet.
 It stays on our computer and is not in this repository.
@@ -70,11 +70,12 @@ the final presentation.
 
 ## City snapshot
 
-After the site blocked the scraper, we collected one day of prices by hand in 6 stores across
-St. Petersburg, including our store on pr-t Medikov. `city_snapshot/collect_prices.html` has two
+After the site blocked the scraper, we collected prices in a browser in 6 stores across
+St. Petersburg, including our store on pr-t Medikov, on two days: 13 and 14 December. `city_snapshot/collect_prices.html` has two
 browser bookmarks that read the price, promo price and stock from an open product page and save them
 as a CSV, and step-by-step instructions in Russian. Every store was checked with the same pickup slot
-(tomorrow, 11:00 to 13:00). The result is `city_snapshot/snapshot_2026-12-13.csv`.
+(tomorrow, 11:00 to 13:00). The results are `city_snapshot/snapshot_2026-12-13.csv` and
+`city_snapshot/snapshot_2026-12-14.csv`. No price changed between the two days.
 
 ## Known issue
 
