@@ -70,9 +70,9 @@ the final presentation.
 
 ## City snapshot
 
-After the site blocked the scraper, we collected prices in a browser in 6 stores across
-St. Petersburg, including our store on pr-t Medikov, on two days: 13 and 14 December. `city_snapshot/collect_prices.html` has two
-browser bookmarks that read the price, promo price and stock from an open product page and save them
+After the site added anti-bot protection, we switched to semi-automatic collection and checked
+6 stores across St. Petersburg, including our store on pr-t Medikov, on two days: 13 and 14 December.
+`city_snapshot/collect_prices.html` has two browser bookmarks that read the price, promo price and stock from an open product page and save them
 as a CSV, and step-by-step instructions in Russian. Every store was checked with the same pickup slot
 (tomorrow, 11:00 to 13:00). The results are `city_snapshot/snapshot_2026-12-13.csv` and
 `city_snapshot/snapshot_2026-12-14.csv`. No price changed between the two days.
